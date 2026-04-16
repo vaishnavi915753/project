@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Left Side - Logo and Title -->
+    <div class="left-section left-section-bg">
+        <div class="bg-overlay-custom"></div>
+        <div class="logo-container logo-custom">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" class="grad-stop-1" />
+                            <stop offset="100%" class="grad-stop-2" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="35" r="22" fill="url(#grad1)"/>
+                    <path d="M25 85 Q50 55 75 85" stroke="url(#grad1)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M35 60 L50 45 L65 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>Student Performance<br>Prediction System</h1>
+            <p>View your academic predictions and performance analytics</p>
+            <div class="quotes-container">
+                <div class="quote active" id="quote1">
+                    <p class="quote-text">"Education is the most powerful weapon which you can use to change the world."</p>
+                    <p class="quote-author">- Nelson Mandela</p>
+                </div>
+                <div class="quote" id="quote2">
+                    <p class="quote-text">"The beautiful thing about learning is that no one can take it away from you."</p>
+                    <p class="quote-author">- B.B. King</p>
+                </div>
+                <div class="quote" id="quote3">
+                    <p class="quote-text">"Success is not final, failure is not fatal: it is the courage to continue that counts."</p>
+                    <p class="quote-author">- Winston Churchill</p>
+                </div>
+            </div>
+            
+            <div class="school-images">
+                <div class="image-grid">
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&h=150&fit=crop" alt="School Building">
+                        <span>School</span>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=200&h=150&fit=crop" alt="Library">
+                        <span>Library</span>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=200&h=150&fit=crop" alt="Science Lab">
+                        <span>Science</span>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1461896836934-b8b?w=200&h=150&fit=crop" alt="Sports">
+                        <span>Sports</span>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=200&h=150&fit=crop" alt="Campus">
+                        <span>Campus</span>
+                    </div>
+                </div>
+                <div class="student-images">
+                    <h3>Students & Teachers</h3>
+                    <div class="student-grid">
+                        <div class="student-card">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100&h=100&fit=crop" alt="Student">
+                        </div>
+                        <div class="student-card">
+                            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=100&h=100&fit=crop" alt="Student">
+                        </div>
+                        <div class="student-card">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=100&h=100&fit=crop" alt="Teacher">
+                        </div>
+                        <div class="student-card">
+                            <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=100&h=100&fit=crop" alt="Student">
+                        </div>
+                        <div class="student-card">
+                            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=100&h=100&fit=crop" alt="Teacher">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side - Login Form -->
+    <div class="right-section">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Student Login</h2>
+                <p>Sign in to view your prediction results</p>
+            </div>
+            
+            <form id="userLoginForm" class="auth-form">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <span class="input-icon">✉️</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <span class="input-icon">🔒</span>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            
+            <div class="form-footer">
+                <div class="demo-credentials">
+                    <p><strong>Demo:</strong> student@edu.com / student123</p>
+                </div>
+                
+
+                
+                <p>Don't have an account? <a href="register.html" class="register-link">Create Account</a></p>
+                <p class="back-link-custom"><a href="index.html" class="forgot-link">← Back to Main Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Define showAlert function first before any other code
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert-message');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert-message alert-${type}`;
+            alertDiv.textContent = message;
+            
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 500;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            `;
+            
+            if (type === 'success') {
+                alertDiv.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+            } else if (type === 'error') {
+                alertDiv.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+            } else {
+                alertDiv.style.background = 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
+            }
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // Add animation keyframes
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+    
+    <script src="script.js"></script>
+    <script>
+        // User Login Form Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove specific registered account (vas@gmail.com) if it exists
+            try {
+                const registeredUser = localStorage.getItem('registeredUser');
+                if (registeredUser) {
+                    const user = JSON.parse(registeredUser);
+                    if (user.email === 'vas@gmail.com') {
+                        localStorage.removeItem('registeredUser');
+                    }
+                }
+            } catch (e) {
+                // Clear invalid localStorage data
+                localStorage.removeItem('registeredUser');
+            }
+            
+            const userLoginForm = document.getElementById('userLoginForm');
+            if (userLoginForm) {
+                userLoginForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    
+                    try {
+                        const response = await fetch('/api/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email, password })
+                        });
+                        
+                        let data;
+                        try {
+                            data = await response.json();
+                        } catch (e) {
+                            data = { success: false, message: 'Server error - please try again' };
+                        }
+                        
+                        if (data && data.success) {
+                            // Check if user is admin - redirect to admin dashboard
+                            if (data.user.role === 'admin') {
+                                showAlert('Login successful! Redirecting...', 'success');
+                                setTimeout(() => {
+                                    window.location.href = 'dashboard.html';
+                                }, 1000);
+                                return;
+                            }
+                            
+                            // Store session
+                            localStorage.setItem('isLoggedIn', 'true');
+                            localStorage.setItem('userEmail', data.user.email);
+                            localStorage.setItem('userName', data.user.fullname);
+                            localStorage.setItem('userRole', data.user.role);
+                            
+                            showAlert('Login successful! Redirecting...', 'success');
+                            
+                            // Redirect to user dashboard
+                            setTimeout(() => {
+                                window.location.href = 'user-dashboard.html';
+                            }, 1000);
+                        } else {
+                            showAlert(data.message || 'Invalid credentials. Please try again.', 'error');
+                            console.log('Login failed: invalid response');
+                        }
+                    } catch (error) {
+                        console.error('Login error:', error);
+                        // Fallback to demo credentials for offline mode
+                        if (email === 'student@edu.com' && password === 'student123') {
+                            localStorage.setItem('isLoggedIn', 'true');
+                            localStorage.setItem('userEmail', email);
+                            localStorage.setItem('userName', 'Student');
+                            localStorage.setItem('userRole', 'user');
+                            showAlert('Login successful! (Offline mode)', 'success');
+                            setTimeout(() => {
+                                window.location.href = 'user-dashboard.html';
+                            }, 1000);
+                            return;
+                        }
+                        
+                        // Fallback to localStorage for offline mode
+                        const registeredUser = localStorage.getItem('registeredUser');
+                        if (registeredUser) {
+                            const user = JSON.parse(registeredUser);
+                            // Don't compare plaintext password - just check email
+                            // and rely on user having logged in successfully before
+                            if (user.email === email) {
+                                // Check if user is admin
+                                if (user.role === 'admin') {
+                                    showAlert('Login successful! (Offline mode) Redirecting...', 'success');
+                                    setTimeout(() => {
+                                        window.location.href = 'dashboard.html';
+                                    }, 1000);
+                                    return;
+                                }
+                                
+                                localStorage.setItem('isLoggedIn', 'true');
+                                localStorage.setItem('userEmail', user.email);
+                                localStorage.setItem('userName', user.fullname);
+                                localStorage.setItem('userRole', user.role);
+                                showAlert('Login successful! (Offline mode)', 'success');
+                                setTimeout(() => {
+                                    window.location.href = 'user-dashboard.html';
+                                }, 1000);
+                                return;
+                            }
+                        }
+                        showAlert('Login failed. Please try again.', 'error');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

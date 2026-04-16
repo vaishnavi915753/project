@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Registered User</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 50%, #06b6d4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .btn {
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+        .btn-primary {
+            background: #06b6d4;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0891b2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Clear Registered User</h1>
+        <p>This will remove the registered account (vas@gmail.com) from your browser's localStorage.</p>
+        <button class="btn btn-danger" onclick="clearRegisteredUser()">Clear Registered User</button>
+        <a href="user-login.html" class="btn btn-primary">Go to Login</a>
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        function clearRegisteredUser() {
+            localStorage.removeItem('registeredUser');
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = '✓ Registered user (vas@gmail.com) has been removed successfully!';
+            messageDiv.className = 'message success';
+            messageDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

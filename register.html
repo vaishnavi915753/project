@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Left Side - Logo and Title -->
+    <div class="left-section">
+        <div class="logo-container">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <circle cx="50" cy="30" r="20" fill="#fff"/>
+                    <path d="M20 90 Q50 60 80 90" fill="#fff"/>
+                    <rect x="30" y="55" width="40" height="8" rx="2" fill="#fff"/>
+                    <rect x="35" y="68" width="30" height="6" rx="2" fill="#fff"/>
+                </svg>
+            </div>
+            <h1>Student Performance<br>Prediction System</h1>
+            <p>Join us to predict academic success</p>
+        </div>
+    </div>
+
+    <!-- Right Side - Register Form -->
+    <div class="right-section">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                    <span class="input-icon">👤</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <span class="input-icon">✉️</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    <span class="input-icon">🔒</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    <span class="input-icon">🔒</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="role">Register As</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                
+                <div class="terms-condition">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms & Conditions</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            
+            <div class="form-footer">
+                <p>Already have an account? <a href="landing.html" class="register-link">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

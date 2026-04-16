@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Left Side - Logo and Title -->
+    <div class="left-section">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <div class="logo-container logo-container-custom">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" class="grad-stop-1" />
+                            <stop offset="100%" class="grad-stop-2" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="35" r="22" fill="url(#grad1)"/>
+                    <path d="M25 85 Q50 55 75 85" stroke="url(#grad1)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M35 60 L50 45 L65 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>Student Performance<br>Prediction System</h1>
+            <p>Predict academic success with AI-powered analytics</p>
+            <div class="quotes-container">
+                <div class="quote active" id="quote1">
+                    <p class="quote-text">"Education is the most powerful weapon which you can use to change the world."</p>
+                    <p class="quote-author">- Nelson Mandela</p>
+                </div>
+                <div class="quote" id="quote2">
+                    <p class="quote-text">"The beautiful thing about learning is that no one can take it away from you."</p>
+                    <p class="quote-author">- B.B. King</p>
+                </div>
+                <div class="quote" id="quote3">
+                    <p class="quote-text">"Success is not final, failure is not fatal: it is the courage to continue that counts."</p>
+                    <p class="quote-author">- Winston Churchill</p>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+
+    <!-- Right Side - Login Form -->
+    <div class="right-section">
+        <div class="form-container">
+            <div class="form-header">
+                <div class="login-type-selector">
+                    <span class="login-type active" data-type="admin">👨‍💼 Admin Login</span>
+                    <span class="login-type" data-type="student">👨‍🎓 Student Login</span>
+                </div>
+                <div class="form-icon">
+                    <svg viewBox="0 0 100 100" width="60" height="60">
+                        <defs>
+                            <linearGradient id="formGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="grad-form-1"/>
+                                <stop offset="100%" class="grad-form-2"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="35" r="22" fill="url(#formGrad)"/>
+                        <path d="M25 85 Q50 55 75 85" stroke="url(#formGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M35 60 L50 45 L65 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <span class="input-icon">✉️</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <span class="input-icon">🔒</span>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            
+            <div class="form-footer">
+            <div class="demo-credentials">
+                <p><strong>Demo:</strong> admin@edu.com / admin123</p>
+            </div>
+            
+            <div id="registeredUserInfo" class="registered-info registered-info-show">
+                <p><strong>Your Account:</strong> <span id="registeredEmail"></span></p>
+                <p class="registered-email-custom">Use the email and password you registered with</p>
+            </div>
+            
+            <p>Don't have an account? <a href="register.html" class="register-link">Create Account</a></p>
+            <p class="back-link-custom"><a href="user-login.html" class="forgot-link student-login-link-custom">Student Login →</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Clear any existing session when loading login page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Only clear if we're on the login page and want a fresh start
+            if (window.location.href.includes('landing.html')) {
+                // Don't auto-clear session - let user choose to logout
+            }
+            
+            // Login type selector functionality
+            const loginTypes = document.querySelectorAll('.login-type');
+            const loginForm = document.getElementById('loginForm');
+            const demoCredentials = document.querySelector('.demo-credentials');
+            const formTitle = document.querySelector('.form-header h2');
+            const formDesc = document.querySelector('.form-header p');
+            
+            loginTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    // Remove active class from all
+                    loginTypes.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked
+                    this.classList.add('active');
+                    
+                    const loginType = this.dataset.type;
+                    
+                    if (loginType === 'admin') {
+                        demoCredentials.innerHTML = '<p><strong>Admin Demo:</strong> admin@edu.com / admin123</p>';
+                        formTitle.textContent = 'Admin Login';
+                        formDesc.textContent = 'Sign in to access the admin dashboard';
+                    } else {
+                        demoCredentials.innerHTML = '<p><strong>Student Demo:</strong> student@edu.com / student123</p>';
+                        formTitle.textContent = 'Student Login';
+                        formDesc.textContent = 'Sign in to view your prediction results';
+                    }
+                });
+            });
+            
+            // Remove the old student login link since we have the selector now
+            const backLink = document.querySelector('.back-link-custom');
+            if (backLink) {
+                backLink.style.display = 'none';
+            }
+        });
+    </script>
+
+    <style>
+        /* Additional styles for index page */
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: floatShape 20s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #06b6d4;
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: #4f46e5;
+            bottom: -30px;
+            right: -30px;
+            animation-delay: -5s;
+        }
+        
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: #14b8a6;
+            top: 40%;
+            left: 10%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(5deg); }
+            50% { transform: translate(0, -40px) rotate(0deg); }
+            75% { transform: translate(-20px, -20px) rotate(-5deg); }
+        }
+        
+        .logo-container-custom h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .logo-container-custom p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+        
+        .logo-container-custom .logo {
+            animation: fadeInUp 1s ease-out 0.1s backwards, pulse 3s infinite ease-in-out 1s;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .form-icon {
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .login-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .login-type {
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: #f3f4f6;
+            color: #6b7280;
+            border: 2px solid transparent;
+        }
+        
+        .login-type:hover {
+            background: #e5e7eb;
+        }
+        
+        .login-type.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-header h2 {
+            animation: fadeInUp 0.8s ease-out 0.1s backwards;
+        }
+        
+        .form-header p {
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .auth-form {
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+        
+        .form-footer {
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+    </style>
+    
+    <script src="script.js?v=2"></script>
+</body>
+</html>

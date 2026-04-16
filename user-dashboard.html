@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <defs>
+                        <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" class="grad-sidebar-1" />
+                            <stop offset="100%" class="grad-sidebar-2" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="35" r="22" fill="url(#sidebarGrad)"/>
+                    <path d="M25 85 Q50 55 75 85" stroke="url(#sidebarGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M35 60 L50 45 L65 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3>SPPS</h3>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="user-dashboard.html" class="active">📊 Dashboard</a></li>
+            <!-- <li><a href="result.html">📈 View Results</a></li> -->
+            <!-- <li><a href="data_collection.html">📝 Data Collection</a></li> -->
+            <!-- <li><a href="presentation.html">📊 Predictions</a></li> -->
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar"><S></div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Student</span>
+                    <span class="user-role" id="userRole">Student</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn" onclick="logout()">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Banner -->
+        <div class="study-banner">
+            <svg viewBox="0 0 1200 200" class="banner-illustration">
+                <defs>
+                    <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" class="grad-banner-1" />
+                        <stop offset="50%" class="grad-banner-2" />
+                        <stop offset="100%" class="grad-banner-3" />
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="200" fill="url(#bannerGrad)"/>
+                <g transform="translate(50, 40)">
+                    <circle cx="80" cy="80" r="50" fill="rgba(255,255,255,0.1)"/>
+                    <circle cx="80" cy="80" r="35" fill="rgba(6, 182, 212, 0.3)"/>
+                    <path d="M65 80 Q80 50 95 80" stroke="#fff" stroke-width="4" fill="none"/>
+                    <rect x="70" y="85" width="20" height="3" rx="1" fill="#fff"/>
+                </g>
+                <g transform="translate(300, 50)">
+                    <rect x="0" y="0" width="100" height="80" rx="8" fill="rgba(255,255,255,0.1)"/>
+                    <rect x="15" y="20" width="70" height="4" rx="2" fill="rgba(255,255,255,0.6)"/>
+                    <rect x="15" y="32" width="50" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
+                    <rect x="15" y="44" width="60" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
+                    <circle cx="80" cy="65" r="10" fill="#10b981"/>
+                </g>
+                <g transform="translate(500, 30)">
+                    <circle cx="60" cy="60" r="45" fill="rgba(255,255,255,0.08)"/>
+                    <path d="M30 90 L60 40 L90 90 Z" fill="rgba(139, 92, 246, 0.3)"/>
+                    <rect x="45" y="50" width="30" height="30" fill="#8b5cf6"/>
+                </g>
+                <g transform="translate(700, 50)">
+                    <rect x="0" y="0" width="120" height="90" rx="10" fill="rgba(255,255,255,0.1)"/>
+                    <rect x="15" y="15" width="90" height="50" rx="5" fill="rgba(255,255,255,0.15)"/>
+                    <line x1="25" y1="30" x2="95" y2="30" stroke="#06b6d4" stroke-width="3"/>
+                    <line x1="25" y1="45" x2="75" y2="45" stroke="#14b8a6" stroke-width="3"/>
+                </g>
+                <text x="950" y="100" fill="white" font-size="32" font-weight="bold" opacity="0.9">Welcome!</text>
+                <text x="950" y="130" fill="white" font-size="14" opacity="0.7">Track your academic performance</text>
+            </svg>
+        </div>
+
+        <header class="page-header">
+            <div class="header-left">
+                <h1>My Dashboard</h1>
+                <p>Welcome to your Student Performance Dashboard</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by Student ID...">
+                    <span onclick="searchStudent()" class="search-icon">🔍</span>
+                </div>
+                <div class="semester-filter">
+                    <label for="semesterSelect" class="sr-only">Filter by Semester</label>
+                    <select id="semesterSelect" onchange="filterBySemester()">
+                        <option value="">Select Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Student Info Card -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="grad-stat-1-1" />
+                                <stop offset="100%" class="grad-stat-1-2" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad1)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">👤</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="studentName"></h3>
+                    <!-- <p></p>
+                      -->
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="grad-stat-2-1" />
+                                <stop offset="100%" class="grad-stat-2-2" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad2)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">📊</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalPredictions">0</h3>
+                    <p>Total Predictions</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="grad-stat-3-1" />
+                                <stop offset="100%" class="grad-stat-3-2" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad3)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">🎯</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="averageScore">0%</h3>
+                    <p>Average Score</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="grad-stat-4-1" />
+                                <stop offset="100%" class="grad-stat-4-2" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad4)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">📈</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="passRate">0%</h3>
+                    <p>Pass Rate</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Recent Predictions -->
+        <section class="recent-activity">
+            <h2>My Recent Predictions</h2>
+            <div class="activity-table">
+                <table id="predictionsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Semester</th>
+                            <th>Predicted Score</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="predictionsTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">No predictions yet. Submit your data to get started!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (!isLoggedIn) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Set user info
+            const userName = localStorage.getItem('userName') || 'Student';
+            const userEmail = localStorage.getItem('userEmail') || '';
+            
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+            document.getElementById('studentName').textContent = userName;
+            
+            // Load user's predictions
+            loadUserPredictions();
+            
+            // Add search input event listener
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', async function(e) {
+                    if (e.key === 'Enter') {
+                        searchStudent();
+                    }
+                });
+            }
+        });
+        
+
+        async function loadUserPredictions() {
+            // Note: This assumes email is used as student_id in the predictions table
+            // TODO: Improve this to properly link users to students via a user_id field
+            const userEmail = localStorage.getItem('userEmail');
+            const userRole = localStorage.getItem('userRole') || 'user';
+            const predictionsTableBody = document.getElementById('predictionsTableBody');
+            
+            if (!userEmail) {
+                console.error('User email not found in localStorage');
+                predictionsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="error-state">Unable to load predictions. Please login again.</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/my-predictions?email=${encodeURIComponent(userEmail)}&role=${encodeURIComponent(userRole)}`);
+                const data = await response.json();
+                
+                if (data.success && data.predictions.length > 0) {
+                    // Update stats
+                    document.getElementById('totalPredictions').textContent = data.predictions.length;
+                    
+                    // Calculate average score
+                    const avgScore = Math.round(data.predictions.reduce((sum, p) => sum + p.predicted_score, 0) / data.predictions.length);
+                    document.getElementById('averageScore').textContent = avgScore + '%';
+                    
+                    // Calculate pass rate
+                    const passCount = data.predictions.filter(p => p.pass_fail === 'PASS').length;
+                    const passRate = Math.round((passCount / data.predictions.length) * 100);
+                    document.getElementById('passRate').textContent = passRate + '%';
+                    
+                    // Display predictions
+                    predictionsTableBody.innerHTML = '';
+                    data.predictions.slice(0, 5).forEach(prediction => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${new Date(prediction.created_at).toLocaleDateString()}</td>
+                            <td>Semester ${prediction.semester || 'N/A'}</td>
+                            <td><strong>${prediction.predicted_score}%</strong></td>
+                            <td><span class="status completed">${prediction.predicted_grade}</span></td>
+                            <td><span class="status ${prediction.pass_fail === 'PASS' ? 'completed' : 'pending'}">${prediction.pass_fail}</span></td>
+                        `;
+                        predictionsTableBody.appendChild(row);
+                    });
+                } else {
+                    predictionsTableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="empty-state">No predictions yet. Submit your data to get started!</td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading predictions:', error);
+                predictionsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="error-state">Unable to load predictions. Please try again later.</td>
+                    </tr>
+                `;
+            }
+        }
+        
+        // Search functionality for student ID
+        async function searchStudent() {
+            console.log('searchStudent function called');
+            const searchInput = document.getElementById('searchInput');
+            const studentId = searchInput.value.trim();
+            
+            console.log('Searching for student ID:', studentId);
+            
+            if (!studentId) {
+                alert('Please enter a Student ID to search');
+                return;
+            }
+            
+            try {
+                // Search for student by ID
+                console.log('Making API call to:', `/api/students?student_id=${encodeURIComponent(studentId)}`);
+                const response = await fetch(`/api/students?student_id=${encodeURIComponent(studentId)}`);
+                console.log('API response status:', response.status);
+                const data = await response.json();
+                console.log('API response data:', data);
+                
+                if (data.success && data.students && data.students.length > 0) {
+                    const student = data.students[0];
+                    console.log('Student found:', student);
+                    
+                    // Display searched ID in the search box
+                    searchInput.value = student.student_id;
+                    
+                    // Update student name display
+                    document.getElementById('studentName').textContent = `${student.first_name} ${student.last_name}`;
+                    
+                    // Load predictions for this student
+                    await loadStudentPredictions(student.student_id);
+                } else {
+                    console.log('No student found or invalid response');
+                    alert(`No student found with ID: ${studentId}`);
+                }
+            } catch (error) {
+                console.error('Error searching student:', error);
+                alert('Error searching for student. Please try again.');
+            }
+        }
+        
+        // Load predictions for a specific student
+        async function loadStudentPredictions(studentId) {
+            const predictionsTableBody = document.getElementById('predictionsTableBody');
+            const semesterFilter = document.getElementById('semesterSelect').value;
+            
+            try {
+                console.log('Loading predictions for student:', studentId);
+                let url = `/api/predictions/student/${encodeURIComponent(studentId)}`;
+                
+                // Add semester filter if selected
+                if (semesterFilter) {
+                    url += `?semester=${encodeURIComponent(semesterFilter)}`;
+                }
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                console.log('Predictions response:', data);
+                
+                if (data.success && data.predictions && data.predictions.length > 0) {
+                    // Filter by semester if selected (client-side fallback)
+                    let predictions = data.predictions;
+                    if (semesterFilter) {
+                        predictions = predictions.filter(p => p.semester === parseInt(semesterFilter));
+                    }
+                    
+                    // Update stats based on filtered results
+                    document.getElementById('totalPredictions').textContent = predictions.length;
+                    
+                    if (predictions.length > 0) {
+                        // Calculate average score
+                        const avgScore = Math.round(predictions.reduce((sum, p) => sum + p.predicted_score, 0) / predictions.length);
+                        document.getElementById('averageScore').textContent = avgScore + '%';
+                        
+                        // Calculate pass rate
+                        const passCount = predictions.filter(p => p.pass_fail === 'PASS').length;
+                        const passRate = Math.round((passCount / predictions.length) * 100);
+                        document.getElementById('passRate').textContent = passRate + '%';
+                        
+                        // Display predictions
+                        predictionsTableBody.innerHTML = '';
+                        predictions.slice(0, 5).forEach(prediction => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${new Date(prediction.created_at).toLocaleDateString()}</td>
+                                <td>Semester ${prediction.semester || 'N/A'}</td>
+                                <td><strong>${prediction.predicted_score}%</strong></td>
+                                <td><span class="status completed">${prediction.predicted_grade}</span></td>
+                                <td><span class="status ${prediction.pass_fail === 'PASS' ? 'completed' : 'pending'}">${prediction.pass_fail}</span></td>
+                            `;
+                            predictionsTableBody.appendChild(row);
+                        });
+                    } else {
+                        predictionsTableBody.innerHTML = `
+                            <tr>
+                                <td colspan="5" class="empty-state">No predictions found for this semester.</td>
+                            </tr>
+                        `;
+                        document.getElementById('averageScore').textContent = '0%';
+                        document.getElementById('passRate').textContent = '0%';
+                    }
+                } else {
+                    predictionsTableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="empty-state">No predictions found for this student.</td>
+                        </tr>
+                    `;
+                    // Reset stats
+                    document.getElementById('totalPredictions').textContent = '0';
+                    document.getElementById('averageScore').textContent = '0%';
+                    document.getElementById('passRate').textContent = '0%';
+                }
+            } catch (error) {
+                console.error('Error loading student predictions:', error);
+                predictionsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="error-state">Unable to load predictions. Please try again later.</td>
+                    </tr>
+                `;
+            }
+        }
+        
+        // Filter predictions by semester
+        async function filterBySemester() {
+            const searchInput = document.getElementById('searchInput');
+            const studentId = searchInput.value.trim();
+            
+            if (studentId) {
+                await loadStudentPredictions(studentId);
+            }
+        }
+        
+    </script>
+</body>
+</html>

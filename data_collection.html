@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Collection - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <circle cx="50" cy="30" r="20" fill="#fff"/>
+                    <path d="M20 90 Q50 60 80 90" fill="#fff"/>
+                    <rect x="30" y="55" width="40" height="8" rx="2" fill="#fff"/>
+                    <rect x="35" y="68" width="30" height="6" rx="2" fill="#fff"/>
+                </svg>
+            </div>
+            <h3>SPPS</h3>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <!-- Navigation links will be populated based on user role -->
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Data Collection</h1>
+                <p>Collect and update student performance data for predictions</p>
+            </div>
+        </header>
+
+        <!-- Data Collection Form -->
+        <section class="form-section">
+            <form id="dataCollectionForm" class="student-form">
+                <!-- Select Student -->
+                <div class="form-section-title">
+                    <h3>👤 Select Student</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="student_select">Student</label>
+                        <select id="student_select" name="student_select" required>
+                            <option value="">Loading students...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">Select semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Academic Performance -->
+                <div class="form-section-title">
+                    <h3>📊 Academic Performance</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="attendance">Attendance (%)</label>
+                        <input type="number" id="attendance" name="attendance" min="0" max="100" placeholder="Enter attendance %" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="internal_marks">Internal Marks</label>
+                        <input type="number" id="internal_marks" name="internal_marks" min="0" max="100" placeholder="Enter internal marks" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="assignment_score">Assignment Score</label>
+                        <input type="number" id="assignment_score" name="assignment_score" min="0" max="100" placeholder="Enter assignment score" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="study_hours">Study Hours (per week)</label>
+                        <input type="number" id="study_hours" name="study_hours" min="0" max="168" placeholder="Enter study hours per week" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="prev_grade">Previous GPA (10.0)</label>
+                        <input type="number" id="prev_grade" name="prev_grade" min="0" max="10" step="0.1" placeholder="Enter previous GPA" required>
+                    </div>
+                </div>
+                
+                <!-- Extracurricular Activities -->
+                <div class="form-section-title">
+                    <h3>🏆 Extracurricular Activities</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="activities">Activity Level (1-5)</label>
+                        <select id="activities" name="activities" required>
+                            <option value="">Select activity level</option>
+                            <option value="1">1 - Minimal</option>
+                            <option value="2">2 - Low</option>
+                            <option value="3">3 - Moderate</option>
+                            <option value="4">4 - High</option>
+                            <option value="5">5 - Very High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="leadership">Leadership Roles (0-3)</label>
+                        <select id="leadership" name="leadership" required>
+                            <option value="">Select leadership experience</option>
+                            <option value="0">0 - None</option>
+                            <option value="1">1 - Team Member</option>
+                            <option value="2">2 - Team Lead</option>
+                            <option value="3">3 - Project Lead</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Subject Scores (Optional) -->
+                <div class="form-section-title">
+                    <h3>📚 Subject Scores (Optional)</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="math_score">Math Score</label>
+                        <input type="number" id="math_score" name="math_score" min="0" max="100" placeholder="Enter math score">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="science_score">Science Score</label>
+                        <input type="number" id="science_score" name="science_score" min="0" max="100" placeholder="Enter science score">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="english_score">English Score</label>
+                        <input type="number" id="english_score" name="english_score" min="0" max="100" placeholder="Enter english score">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="computer_score">Computer Score</label>
+                        <input type="number" id="computer_score" name="computer_score" min="0" max="100" placeholder="Enter computer score">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="overall_score">Overall Score</label>
+                        <input type="number" id="overall_score" name="overall_score" min="0" max="100" placeholder="Enter overall score">
+                    </div>
+                </div>
+                
+                <!-- Feature Fee -->
+                <div class="form-section-title">
+                    <h3>💰 Feature Fee</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="feature_fee">Feature Fee ($)</label>
+                        <input type="number" id="feature_fee" name="feature_fee" min="0" step="0.01" placeholder="Enter feature fee amount" required>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Generate Prediction</button>
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Check authentication - allow both admin and regular users
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (!isLoggedIn) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Populate navigation links based on user role
+            const navLinks = document.getElementById('navLinks');
+            if (userRole === 'admin') {
+                navLinks.innerHTML = `
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="student_add.html">➕ Add Student</a></li>
+                    <li class="active"><a href="data_collection.html">📝 Data Collection</a></li>
+                    <li><a href="result.html">🎯 Prediction Results</a></li>
+                    <li><a href="delete.html">🗑️ Delete</a></li>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <li><a href="user-dashboard.html">📊 My Dashboard</a></li>
+                    <li class="active"><a href="data_collection.html">📝 Submit Data</a></li>
+                    <li><a href="result.html">🎯 My Results</a></li>
+                `;
+                
+                // Update page title for students
+                document.querySelector('.page-header h1').textContent = 'Submit My Data';
+                document.querySelector('.page-header p').textContent = 'Enter your academic performance data for predictions';
+            }
+        });
+        
+        // Load students into dropdown
+        async function loadStudentsDropdown() {
+            const studentSelect = document.getElementById('student_select');
+            if (!studentSelect) return;
+            
+            try {
+                const response = await fetch('/api/students');
+                const data = await response.json();
+                
+                if (data.success && data.students && data.students.length > 0) {
+                    studentSelect.innerHTML = '<option value="">Select a student</option>';
+                    
+                    data.students.forEach(student => {
+                        const option = document.createElement('option');
+                        option.value = student.student_id;
+                        option.textContent = `${student.first_name} ${student.last_name} (${student.student_id})`;
+                        studentSelect.appendChild(option);
+                    });
+                } else {
+                    studentSelect.innerHTML = '<option value="">No students found. Please add students first.</option>';
+                }
+            } catch (error) {
+                console.error('Error loading students:', error);
+                studentSelect.innerHTML = '<option value="">Error loading students. Please ensure server is running.</option>';
+            }
+        }
+        
+        // Load students when page loads
+        document.addEventListener('DOMContentLoaded', loadStudentsDropdown);
+    </script>
+</body>
+</html>

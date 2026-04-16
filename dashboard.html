@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <defs>
+                        <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" class="stop-cyan" />
+                            <stop offset="100%" class="stop-teal" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="35" r="22" fill="url(#sidebarGrad)"/>
+                    <path d="M25 85 Q50 55 75 85" stroke="url(#sidebarGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M35 60 L50 45 L65 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3>SPPS</h3>
+        </div>
+        
+        <ul class="nav-links">
+            <li class="active"><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="student_add.html">➕ Add Student</a></li>
+            <li><a href="data_collection.html">📝 Data Collection</a></li>
+            <li><a href="result.html">🎯 Prediction Results</a></li>
+            <li><a href="delete.html">🗑️ Delete</a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Study Banner -->
+        <div class="study-banner">
+            <svg viewBox="0 0 1200 200" class="banner-illustration">
+                <defs>
+                    <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" class="stop-dark" />
+                        <stop offset="50%" class="stop-mid" />
+                        <stop offset="100%" class="stop-cyan" />
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="200" fill="url(#bannerGrad)"/>
+                <g transform="translate(50, 40)">
+                    <circle cx="80" cy="80" r="50" fill="rgba(255,255,255,0.1)"/>
+                    <circle cx="80" cy="80" r="35" fill="rgba(6, 182, 212, 0.3)"/>
+                    <path d="M65 80 Q80 50 95 80" stroke="#fff" stroke-width="4" fill="none"/>
+                    <rect x="70" y="85" width="20" height="3" rx="1" fill="#fff"/>
+                </g>
+                <g transform="translate(300, 50)">
+                    <rect x="0" y="0" width="100" height="80" rx="8" fill="rgba(255,255,255,0.1)"/>
+                    <rect x="15" y="20" width="70" height="4" rx="2" fill="rgba(255,255,255,0.6)"/>
+                    <rect x="15" y="32" width="50" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
+                    <rect x="15" y="44" width="60" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
+                    <circle cx="80" cy="65" r="10" fill="#10b981"/>
+                </g>
+                <g transform="translate(500, 30)">
+                    <circle cx="60" cy="60" r="45" fill="rgba(255,255,255,0.08)"/>
+                    <path d="M30 90 L60 40 L90 90 Z" fill="rgba(139, 92, 246, 0.3)"/>
+                    <rect x="45" y="50" width="30" height="30" fill="#8b5cf6"/>
+                </g>
+                <g transform="translate(700, 50)">
+                    <rect x="0" y="0" width="120" height="90" rx="10" fill="rgba(255,255,255,0.1)"/>
+                    <rect x="15" y="15" width="90" height="50" rx="5" fill="rgba(255,255,255,0.15)"/>
+                    <line x1="25" y1="30" x2="95" y2="30" stroke="#06b6d4" stroke-width="3"/>
+                    <line x1="25" y1="45" x2="75" y2="45" stroke="#14b8a6" stroke-width="3"/>
+                </g>
+                <text x="950" y="100" fill="white" font-size="32" font-weight="bold" opacity="0.9">Welcome!</text>
+                <text x="950" y="130" fill="white" font-size="14" opacity="0.7">Track student success with AI</text>
+            </svg>
+        </div>
+
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Dashboard</h1>
+                <p>Welcome to Student Performance Prediction System</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search students...">
+                    <span onclick="searchStudent()">🔍</span>
+                </div>
+                <div class="notifications">
+                    <span>🔔</span>
+                    <span class="badge">3</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="stop-cyan" />
+                                <stop offset="100%" class="stop-light-cyan" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad1)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">👥</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>1,234</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="stop-green" />
+                                <stop offset="100%" class="stop-purple" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad2)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">📊</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>89%</h3>
+                    <p>Average Pass Rate</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="stop-violet" />
+                                <stop offset="100%" class="stop-indigo" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad3)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">🎯</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>456</h3>
+                    <p>Predictions Made</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-img">
+                    <svg viewBox="0 0 100 100" class="stat-illustration">
+                        <defs>
+                            <linearGradient id="statGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" class="stop-amber" />
+                                <stop offset="100%" class="stop-yellow" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#statGrad4)"/>
+                        <text x="50" y="58" text-anchor="middle" fill="white" font-size="28" font-weight="bold">📈</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>92%</h3>
+                    <p>Model Accuracy</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-cards">
+                <a href="student_add.html" class="action-card">
+                    <div class="action-img">
+                        <svg viewBox="0 0 120 120" class="action-illustration">
+                            <defs>
+                                <linearGradient id="actionGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" class="stop-cyan" />
+                                    <stop offset="100%" class="stop-light-teal" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="20" y="30" width="80" height="70" rx="8" fill="url(#actionGrad1)"/>
+                            <circle cx="60" cy="55" r="18" fill="white" opacity="0.9"/>
+                            <path d="M55 50 L55 65 M50 57 L70 57" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+                            <rect x="40" y="75" width="40" height="4" rx="2" fill="white" opacity="0.7"/>
+                            <rect x="45" y="82" width="30" height="4" rx="2" fill="white" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3>Add New Student</h3>
+                    <p>Register a new student in the system</p>
+                </a>
+                <a href="data_collection.html" class="action-card">
+                    <div class="action-img">
+                        <svg viewBox="0 0 120 120" class="action-illustration">
+                            <defs>
+                                <linearGradient id="actionGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" class="stop-violet" />
+                                    <stop offset="100%" class="stop-indigo" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="20" y="25" width="80" height="75" rx="8" fill="url(#actionGrad2)"/>
+                            <rect x="30" y="40" width="25" height="45" rx="3" fill="white" opacity="0.9"/>
+                            <rect x="60" y="50" width="25" height="35" rx="3" fill="white" opacity="0.7"/>
+                            <line x1="35" y1="50" x2="50" y2="50" stroke="#8b5cf6" stroke-width="2"/>
+                            <line x1="35" y1="58" x2="50" y2="58" stroke="#8b5cf6" stroke-width="2"/>
+                            <line x1="65" y1="58" x2="80" y2="58" stroke="#6366f1" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Collect Data</h3>
+                    <p>Enter student performance data</p>
+                </a>
+                <a href="result.html" class="action-card">
+                    <div class="action-img">
+                        <svg viewBox="0 0 120 120" class="action-illustration">
+                            <defs>
+                                <linearGradient id="actionGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" class="stop-green" />
+                                    <stop offset="100%" class="stop-purple" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="60" cy="60" r="40" fill="url(#actionGrad3)"/>
+                            <circle cx="60" cy="50" r="12" fill="white"/>
+                            <path d="M45 75 Q60 55 75 75" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <circle cx="60" cy="50" r="3" fill="#10b981"/>
+                        </svg>
+                    </div>
+                    <h3>View Predictions</h3>
+                    <p>See prediction results</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Action</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Student Name</td>
+                            <td>Data Collection</td>
+                            <td>2024-03-15</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Emily Johnson</td>
+                            <td>Prediction</td>
+                            <td>2024-03-14</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Michael Brown</td>
+                            <td>Data Collection</td>
+                            <td>2024-03-14</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Verify admin access
+        if (!checkAdminAuth()) {
+            // checkAdminAuth will redirect if not admin
+        }
+        
+        // Load dashboard statistics from backend
+        async function loadDashboardStats() {
+            try {
+                // Fetch students count
+                const studentsResponse = await fetch('/api/students');
+                const studentsData = await studentsResponse.json();
+                
+                // Fetch predictions
+                const predictionsResponse = await fetch('/api/predictions');
+                const predictionsData = await predictionsResponse.json();
+                
+                if (studentsData.success) {
+                    const totalStudents = studentsData.students.length;
+                    document.querySelector('.stat-card:nth-child(1) .stat-info h3').textContent = totalStudents.toLocaleString();
+                }
+                
+                if (predictionsData.success) {
+                    const totalPredictions = predictionsData.predictions.length;
+                    document.querySelector('.stat-card:nth-child(3) .stat-info h3').textContent = totalPredictions.toLocaleString();
+                    
+                    // Calculate pass rate
+                    if (totalPredictions > 0) {
+                        const passCount = predictionsData.predictions.filter(p => p.pass_fail === 'PASS').length;
+                        const passRate = Math.round((passCount / totalPredictions) * 100);
+                        document.querySelector('.stat-card:nth-child(2) .stat-info h3').textContent = passRate + '%';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+            }
+        }
+        
+        // Load recent activity from backend
+        async function loadRecentActivity() {
+            try {
+                const response = await fetch('/api/predictions');
+                const data = await response.json();
+                
+                if (data.success && data.predictions && data.predictions.length > 0) {
+                    const tbody = document.querySelector('.recent-activity tbody');
+                    tbody.innerHTML = '';
+                    
+                    // Show last 5 predictions
+                    data.predictions.slice(0, 5).forEach(prediction => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${prediction.student_id}</td>
+                            <td>Prediction</td>
+                            <td>${new Date(prediction.created_at).toLocaleDateString()}</td>
+                            <td><span class="status ${prediction.pass_fail === 'PASS' ? 'completed' : 'pending'}">${prediction.pass_fail}</span></td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading recent activity:', error);
+            }
+        }
+        
+        // Load stats on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardStats();
+            loadRecentActivity();
+            
+            // Add search input event listener
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', async function(e) {
+                    if (e.key === 'Enter') {
+                        searchStudent();
+                    }
+                });
+            }
+        });
+        
+        // Search functionality for student ID
+        async function searchStudent() {
+            console.log('searchStudent function called');
+            const searchInput = document.getElementById('searchInput');
+            const studentId = searchInput.value.trim();
+            
+            console.log('Searching for student ID:', studentId);
+            
+            if (!studentId) {
+                alert('Please enter a Student ID to search');
+                return;
+            }
+            
+            try {
+                // Search for student by ID
+                console.log('Making API call to:', `/api/students?student_id=${encodeURIComponent(studentId)}`);
+                const response = await fetch(`/api/students?student_id=${encodeURIComponent(studentId)}`);
+                console.log('API response status:', response.status);
+                const data = await response.json();
+                console.log('API response data:', data);
+                
+                if (data.success && data.students && data.students.length > 0) {
+                    const student = data.students[0];
+                    console.log('Student found:', student);
+                    
+                    // Display searched ID in the search box
+                    searchInput.value = student.student_id;
+                    
+                    // Show student details
+                    alert(`Student Found:\n\nName: ${student.first_name} ${student.last_name}\nID: ${student.student_id}\nDepartment: ${student.department || 'N/A'}\nYear: ${student.year || 'N/A'}\nSection: ${student.section || 'N/A'}`);
+                } else {
+                    console.log('No student found or invalid response');
+                    alert(`No student found with ID: ${studentId}`);
+                }
+            } catch (error) {
+                console.error('Error searching student:', error);
+                alert('Error searching for student. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

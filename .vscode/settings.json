@@ -1,0 +1,6 @@
+{
+  "webhint.enable": false,
+  "edge.enable": false,
+  "microsoftEdge.enable": false,
+  "html.validate.styles": false
+}

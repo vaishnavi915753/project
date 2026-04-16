@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction System - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0d4f4f 100%);
+            min-height: 100vh;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(20, 184, 166, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(6, 182, 212, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(100vh) translateX(0) scale(0); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 1; 
+                transform: translateY(90vh) translateX(10px) scale(1);
+            }
+            90% { 
+                opacity: 1; 
+                transform: translateY(10vh) translateX(-10px) scale(1);
+            }
+            100% { 
+                transform: translateY(-10vh) translateX(0) scale(0); 
+                opacity: 0; 
+            }
+        }
+        
+        .particle:nth-child(1) { left: 5%; animation-delay: 0s; animation-duration: 14s; }
+        .particle:nth-child(2) { left: 15%; animation-delay: 1s; animation-duration: 16s; }
+        .particle:nth-child(3) { left: 25%; animation-delay: 2s; animation-duration: 12s; }
+        .particle:nth-child(4) { left: 35%; animation-delay: 3s; animation-duration: 18s; }
+        .particle:nth-child(5) { left: 45%; animation-delay: 4s; animation-duration: 15s; }
+        .particle:nth-child(6) { left: 55%; animation-delay: 5s; animation-duration: 13s; }
+        .particle:nth-child(7) { left: 65%; animation-delay: 2s; animation-duration: 17s; }
+        .particle:nth-child(8) { left: 75%; animation-delay: 6s; animation-duration: 14s; }
+        .particle:nth-child(9) { left: 85%; animation-delay: 3s; animation-duration: 16s; }
+        
+        /* Navigation */
+        .landing-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(15, 23, 42, 0.9);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-logo svg {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .nav-logo h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #06b6d4;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-nav {
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-login {
+            background: transparent;
+            border: 2px solid #06b6d4;
+            color: #06b6d4;
+        }
+        
+        .btn-login:hover {
+            background: #06b6d4;
+            color: white;
+        }
+        
+        .btn-register {
+            background: #06b6d4;
+            border: 2px solid #06b6d4;
+            color: white;
+        }
+        
+        .btn-register:hover {
+            background: #0891b2;
+            border-color: #0891b2;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 50px 50px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-buttons {
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn-hero {
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout {
+            background: transparent;
+            border: 2px solid #ef4444;
+            color: #ef4444;
+        }
+        
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: #06b6d4;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #0891b2;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #0f172a;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #0f172a;
+            transform: translateY(-3px);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 50px;
+            background: rgba(15, 23, 42, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #fff 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .features-grid {
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 80px 50px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.9) 0%, rgba(20, 184, 166, 0.9) 100%);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 8s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 50px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+        
+        .cta .hero-buttons {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .landing-footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 40px 50px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .landing-footer p {
+            opacity: 0.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .landing-nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 150px 20px 50px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .features, .stats, .cta {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="nav-logo">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" class="grad-stop-3" />
+                        <stop offset="100%" class="grad-stop-4" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="35" r="22" fill="url(#navGrad)"/>
+                <path d="M25 85 Q50 55 75 85" stroke="url(#navGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M35 60 L50 45 L65 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2>SPPS</h2>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#stats">Statistics</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <div class="nav-buttons">
+            <a href="landing.html" class="btn-nav btn-login">Login</a>
+            <a href="register.html" class="btn-nav btn-register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Student Performance Prediction System</h1>
+            <p>Empowering educators with AI-driven insights to predict and improve student academic success</p>
+            <div class="hero-buttons">
+                <a href="landing.html" class="btn-hero btn-primary">Get Started</a>
+                <a href="#features" class="btn-hero btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>AI-Powered Predictions</h3>
+                <p>Advanced machine learning algorithms analyze student data to predict academic performance with high accuracy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Performance Analytics</h3>
+                <p>Comprehensive dashboards and reports provide deep insights into student progress and trends.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Early Intervention</h3>
+                <p>Identify at-risk students early and implement targeted support strategies to improve outcomes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Data Management</h3>
+                <p>Efficiently manage student records, grades, and performance data in a secure environment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Multi-User Access</h3>
+                <p>Separate dashboards for administrators and students with role-based access control.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Reliable</h3>
+                <p>Enterprise-grade security ensures your data is protected with encryption and access controls.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>1,234+</h3>
+                <p>Students Enrolled</p>
+            </div>
+            <div class="stat-item">
+                <h3>89%</h3>
+                <p>Prediction Accuracy</p>
+            </div>
+            <div class="stat-item">
+                <h3>456+</h3>
+                <p>Predictions Made</p>
+            </div>
+            <div class="stat-item">
+                <h3>92%</h3>
+                <p>Model Accuracy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="about">
+        <h2>Ready to Transform Education?</h2>
+        <p>Join thousands of educators using AI to improve student outcomes</p>
+        <div class="hero-buttons">
+            <a href="register.html" class="btn-hero btn-primary">Create Free Account</a>
+            <a href="landing.html" class="btn-hero btn-secondary">Sign In</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer" id="contact">
+        <p>&copy; 2024 Student Performance Prediction System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const API_URL = '/api';
+        
+        // Fetch and display dynamic statistics from backend
+        async function loadStats() {
+            try {
+                // Fetch students count
+                const studentsRes = await fetch(`${API_URL}/students`);
+                const studentsData = await studentsRes.json();
+                const studentsCount = studentsData.success ? studentsData.students.length : 0;
+                
+                // Fetch predictions count
+                const predictionsRes = await fetch(`${API_URL}/predictions`);
+                const predictionsData = await predictionsRes.json();
+                const predictionsCount = predictionsData.success ? predictionsData.predictions.length : 0;
+                
+                // Update stats in the DOM
+                const statItems = document.querySelectorAll('.stat-item h3');
+                if (statItems[0]) statItems[0].textContent = `${studentsCount}+`;
+                if (statItems[2]) statItems[2].textContent = `${predictionsCount}+`;
+            } catch (err) {
+                console.log('Using default stats (backend unavailable)');
+            }
+        }
+        
+        // Check login status and update navigation
+        function updateNavBasedOnAuth() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userRole = localStorage.getItem('userRole');
+            const navButtons = document.querySelector('.nav-buttons');
+            
+            if (isLoggedIn) {
+                navButtons.innerHTML = `
+                    <a href="dashboard.html" class="btn-nav btn-primary">Dashboard</a>
+                    <a href="#" class="btn-nav btn-logout" onclick="logout()">Logout</a>
+                `;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            window.location.href = 'landing.html';
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            updateNavBasedOnAuth();
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

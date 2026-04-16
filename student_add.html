@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <circle cx="50" cy="30" r="20" fill="#fff"/>
+                    <path d="M20 90 Q50 60 80 90" fill="#fff"/>
+                    <rect x="30" y="55" width="40" height="8" rx="2" fill="#fff"/>
+                    <rect x="35" y="68" width="30" height="6" rx="2" fill="#fff"/>
+                </svg>
+            </div>
+            <h3>SPPS</h3>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li class="active"><a href="student_add.html">➕ Add Student</a></li>
+            <li><a href="data_collection.html">📝 Data Collection</a></li>
+            <li><a href="result.html">🎯 Prediction Results</a></li>
+            <li><a href="delete.html">🗑️ Delete</a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Add Student</h1>
+                <p>Register a new student in the system</p>
+            </div>
+        </header>
+
+        <!-- Student Registration Form -->
+        <section class="form-section">
+            <form id="studentForm" class="student-form">
+                <!-- Personal Information -->
+                <div class="form-section-title">
+                    <h3>👤 Personal Information</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="student_id">Student ID</label>
+                        <input type="text" id="student_id" name="student_id" placeholder="Enter student ID" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name" placeholder="Enter first name" pattern="[A-Za-z\s]+" title="Please enter only letters and spaces" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" placeholder="Enter last name" pattern="[A-Za-z\s]+" title="Please enter only letters and spaces" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="student@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" pattern="[0-9]{10}" title="Please enter exactly 10 digits">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter address">
+                    </div>
+                </div>
+                
+                <!-- Academic Information -->
+                <div class="form-section-title">
+                    <h3>📚 Academic Information</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select department</option>
+                            <option value="computer_science">Computer Science</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="business">Business Administration</option>
+                            <option value="arts">Arts & Science</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="year">Year</label>
+                        <select id="year" name="year" required>
+                            <option value="">Select year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="section">Section</label>
+                        <input type="text" id="section" name="section" placeholder="Enter section">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Reset</button>
+                    <button type="submit" class="btn-primary">Register Student</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Verify admin access
+        if (!checkAdminAuth()) {
+            // checkAdminAuth will redirect if not admin
+        }
+    </script>
+</body>
+</html>

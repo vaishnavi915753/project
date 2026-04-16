@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <circle cx="50" cy="30" r="20" fill="#fff"/>
+                    <path d="M20 90 Q50 60 80 90" fill="#fff"/>
+                    <rect x="30" y="55" width="40" height="8" rx="2" fill="#fff"/>
+                    <rect x="35" y="68" width="30" height="6" rx="2" fill="#fff"/>
+                </svg>
+            </div>
+            <h3>SPPS</h3>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <!-- Navigation links will be populated based on user role -->
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Prediction Results</h1>
+                <p>View predicted performance outcomes for students</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-secondary" onclick="refreshPredictions()">🔄 Refresh</button>
+                <button class="btn-primary" onclick="exportResults()">📥 Export</button>
+            </div>
+        </header>
+
+        <!-- Prediction Summary Cards -->
+        <div class="prediction-summary">
+            <div class="summary-card pass-rate">
+                <div class="summary-icon">✅</div>
+                <div class="summary-info">
+                    <h3>92%</h3>
+                    <p>Predicted Pass Rate</p>
+                </div>
+            </div>
+            <div class="summary-card avg-grade">
+                <div class="summary-icon">📊</div>
+                <div class="summary-info">
+                    <h3>B+</h3>
+                    <p>Average Predicted Grade</p>
+                </div>
+            </div>
+            <div class="summary-card total-predictions">
+                <div class="summary-icon">🎯</div>
+                <div class="summary-info">
+                    <h3>156</h3>
+                    <p>Total Predictions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Table -->
+        <section class="results-section">
+            <div class="section-header">
+                <h2>Student Prediction Results</h2>
+                <div class="filter-options">
+                    <div class="search-box-id">
+                        <input type="text" id="searchById" placeholder="Search by Student ID..." onkeyup="searchById()">
+                        <button onclick="searchById()" class="search-btn">🔍</button>
+                        <button onclick="clearSearch()" class="clear-btn">✕</button>
+                    </div>
+                    <label for="filterSemester" class="sr-only">Filter by Semester</label>
+                    <select id="filterSemester" onchange="filterBySemester()">
+                        <option value="">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                    <label for="filterGrade" class="sr-only">Filter by Grade</label>
+                    <select id="filterGrade">
+                        <option value="">All Grades</option>
+                        <option value="A">Grade A</option>
+                        <option value="B">Grade B</option>
+                        <option value="C">Grade C</option>
+                        <option value="D">Grade D</option>
+                        <option value="F">Grade F</option>
+                    </select>
+                    <label for="filterStatus" class="sr-only">Filter by Status</label>
+                    <select id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="pass">Pass</option>
+                        <option value="fail">Fail</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="results-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Semester</th>
+                            <th>Attendance %</th>
+                            <th>Study Hours</th>
+                            <th>Internal Marks</th>
+                            <th>Assignment Score</th>
+                            <th>Prev. GPA</th>
+                            <th>Feature Fee</th>
+                            <th>Predicted Score %</th>
+                            <th>Predicted Grade</th>
+                            <th>Pass/Fail</th>
+                            <th>Confidence</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <tr>
+                            <td>CS001</td>
+                            <td>Student Name</td>
+                            <td>92%</td>
+                            <td>25</td>
+                            <td>88</td>
+                            <td>85</td>
+                            <td>3.8</td>
+                            <td>$50.00</td>
+                            <td><strong>87%</strong></td>
+                            <td><span class="grade-badge grade-a">A</span></td>
+                            <td><span class="status-badge pass">PASS</span></td>
+                            <td>95%</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewDetails('CS001')">👁️</button>
+                                <button class="btn-icon" onclick="deleteResult('CS001')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>CS002</td>
+                            <td>Emily Johnson</td>
+                            <td>78%</td>
+                            <td>15</td>
+                            <td>72</td>
+                            <td>68</td>
+                            <td>3.2</td>
+                            <td>$50.00</td>
+                            <td><strong>72%</strong></td>
+                            <td><span class="grade-badge grade-b">B</span></td>
+                            <td><span class="status-badge pass">PASS</span></td>
+                            <td>88%</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewDetails('CS002')">👁️</button>
+                                <button class="btn-icon" onclick="deleteResult('CS002')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>CS003</td>
+                            <td>Michael Brown</td>
+                            <td>65%</td>
+                            <td>8</td>
+                            <td>55</td>
+                            <td>50</td>
+                            <td>2.5</td>
+                            <td>$50.00</td>
+                            <td><strong>52%</strong></td>
+                            <td><span class="grade-badge grade-d">D</span></td>
+                            <td><span class="status-badge pass">PASS</span></td>
+                            <td>76%</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewDetails('CS003')">👁️</button>
+                                <button class="btn-icon" onclick="deleteResult('CS003')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>CS004</td>
+                            <td>Sarah Davis</td>
+                            <td>88%</td>
+                            <td>30</td>
+                            <td>95</td>
+                            <td>92</td>
+                            <td>4.0</td>
+                            <td>$50.00</td>
+                            <td><strong>94%</strong></td>
+                            <td><span class="grade-badge grade-a">A+</span></td>
+                            <td><span class="status-badge pass">PASS</span></td>
+                            <td>98%</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewDetails('CS004')">👁️</button>
+                                <button class="btn-icon" onclick="deleteResult('CS004')">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>CS005</td>
+                            <td>James Wilson</td>
+                            <td>45%</td>
+                            <td>5</td>
+                            <td>35</td>
+                            <td>30</td>
+                            <td>1.8</td>
+                            <td>$50.00</td>
+                            <td><strong>38%</strong></td>
+                            <td><span class="grade-badge grade-f">F</span></td>
+                            <td><span class="status-badge fail">FAIL</span></td>
+                            <td>82%</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewDetails('CS005')">👁️</button>
+                                <button class="btn-icon" onclick="deleteResult('CS005')">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- New Prediction Section -->
+        <section class="new-prediction-section">
+            <h2>Make New Prediction</h2>
+            <div class="prediction-form-card">
+                <p>Enter student data to get a new prediction result</p>
+                <a href="data_collection.html" class="btn-primary">➕ New Prediction</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Student Details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Student Details</h2>
+            <div id="studentDetailsContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Check authentication - allow both admin and regular users
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userRole = localStorage.getItem('userRole');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (!isLoggedIn) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Populate navigation links based on user role
+            const navLinks = document.getElementById('navLinks');
+            if (userRole === 'admin') {
+                navLinks.innerHTML = `
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="student_add.html">➕ Add Student</a></li>
+                    <li><a href="data_collection.html">📝 Data Collection</a></li>
+                    <li class="active"><a href="result.html">🎯 Prediction Results</a></li>
+                    <li><a href="delete.html">🗑️ Delete</a></li>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <li><a href="user-dashboard.html">📊 My Dashboard</a></li>
+                    <li><a href="data_collection.html">📝 Submit Data</a></li>
+                    <li class="active"><a href="result.html">🎯 My Results</a></li>
+                `;
+                
+                // Hide admin-only elements
+                const deleteButtons = document.querySelectorAll('.btn-icon[onclick*="deleteResult"]');
+                deleteButtons.forEach(btn => btn.style.display = 'none');
+                
+                // Update page title for students
+                document.querySelector('.page-header h1').textContent = 'My Prediction Results';
+                document.querySelector('.page-header p').textContent = 'View your predicted performance outcomes';
+            }
+        });
+        
+        // Load predictions from backend
+        async function loadPredictions() {
+            try {
+                const userRole = localStorage.getItem('userRole');
+                const userEmail = localStorage.getItem('userEmail');
+                
+                // If user is a student, fetch only their predictions
+                let apiUrl = '/api/predictions';
+                if (userRole !== 'admin' && userEmail) {
+                    apiUrl = `/api/predictions?email=${encodeURIComponent(userEmail)}`;
+                }
+                
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const tbody = document.getElementById('resultsTableBody');
+                    tbody.innerHTML = '';
+                    
+                    if (data.predictions.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="14" class="empty-state">No predictions found. Make a prediction first.</td></tr>';
+                        return;
+                    }
+                    
+                    // Fetch students to get names
+                    const studentsResponse = await fetch('/api/students');
+                    const studentsData = await studentsResponse.json();
+                    const studentsMap = {};
+                    if (studentsData.success) {
+                        studentsData.students.forEach(s => {
+                            studentsMap[s.student_id] = `${s.first_name} ${s.last_name}`;
+                        });
+                    }
+                    
+                    data.predictions.forEach(pred => {
+                        const gradeClass = getGradeClass(pred.predicted_grade);
+                        const statusClass = pred.pass_fail === 'PASS' ? 'pass' : 'fail';
+                        const studentName = studentsMap[pred.student_id] || 'Unknown Student';
+                        
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${pred.student_id}</td>
+                            <td>${studentName}</td>
+                            <td>Semester ${pred.semester || 'N/A'}</td>
+                            <td>${pred.attendance}%</td>
+                            <td>${pred.study_hours}</td>
+                            <td>${pred.internal_marks}</td>
+                            <td>${pred.assignment_score}</td>
+                            <td>${pred.prev_grade}</td>
+                            <td>${pred.feature_fee || 50}.00</td>
+                            <td><strong>${pred.predicted_score}%</strong></td>
+                            <td><span class="grade-badge ${gradeClass}">${pred.predicted_grade}</span></td>
+                            <td><span class="status-badge ${statusClass}">${pred.pass_fail}</span></td>
+                            <td>${pred.confidence}%</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewDetails('${pred.student_id}')">👁️</button>
+                                <button class="btn-icon" onclick="deleteResult('${pred.student_id}')">🗑️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                    
+                    // Update summary cards
+                    updateSummaryCards(data.predictions);
+                }
+            } catch (error) {
+                console.error('Error loading predictions:', error);
+            }
+        }
+        
+        function getGradeClass(grade) {
+            if (grade.includes('A')) return 'grade-a';
+            if (grade.includes('B')) return 'grade-b';
+            if (grade.includes('C')) return 'grade-c';
+            if (grade.includes('D')) return 'grade-d';
+            return 'grade-f';
+        }
+        
+        function updateSummaryCards(predictions) {
+            if (predictions.length === 0) return;
+            
+            // Calculate pass rate
+            const passCount = predictions.filter(p => p.pass_fail === 'PASS').length;
+            const passRate = Math.round((passCount / predictions.length) * 100);
+            document.querySelector('.summary-card.pass-rate .summary-info h3').textContent = passRate + '%';
+            
+            // Calculate average grade
+            const gradeMap = {'A+': 4.3, 'A': 4.0, 'B': 3.0, 'C': 2.0, 'D': 1.0, 'F': 0};
+            const avgGradeValue = predictions.reduce((sum, p) => sum + (gradeMap[p.predicted_grade] || 0), 0) / predictions.length;
+            let avgGrade = 'F';
+            if (avgGradeValue >= 4.0) avgGrade = 'A';
+            else if (avgGradeValue >= 3.0) avgGrade = 'B';
+            else if (avgGradeValue >= 2.0) avgGrade = 'C';
+            else if (avgGradeValue >= 1.0) avgGrade = 'D';
+            document.querySelector('.summary-card.avg-grade .summary-info h3').textContent = avgGrade;
+            
+            // Update total predictions
+            document.querySelector('.summary-card.total-predictions .summary-info h3').textContent = predictions.length;
+        }
+        
+        function refreshPredictions() {
+            loadPredictions();
+        }
+        
+        function searchById() {
+            const searchTerm = document.getElementById('searchById').value.toLowerCase();
+            const rows = document.querySelectorAll('#resultsTableBody tr');
+            
+            rows.forEach(row => {
+                const studentId = row.querySelector('td:first-child');
+                if (studentId) {
+                    const idText = studentId.textContent.toLowerCase();
+                    if (idText.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        function clearSearch() {
+            document.getElementById('searchById').value = '';
+            const rows = document.querySelectorAll('#resultsTableBody tr');
+            rows.forEach(row => {
+                row.style.display = '';
+            });
+        }
+        
+        // Filter predictions by semester
+        function filterBySemester() {
+            const semesterFilter = document.getElementById('filterSemester').value;
+            const gradeFilter = document.getElementById('filterGrade').value;
+            const statusFilter = document.getElementById('filterStatus').value;
+            
+            const rows = document.querySelectorAll('#resultsTableBody tr');
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length < 2) return;
+                
+                const semesterCell = cells[2]?.textContent || '';
+                const gradeCell = cells[10]?.textContent || '';
+                const statusCell = cells[11]?.textContent || '';
+                
+                let show = true;
+                
+                // Filter by semester
+                if (semesterFilter) {
+                    const semesterNum = semesterFilter;
+                    show = show && semesterCell.includes('Semester ' + semesterNum);
+                }
+                
+                // Filter by grade
+                if (gradeFilter) {
+                    show = show && gradeCell.includes(gradeFilter);
+                }
+                
+                // Filter by status
+                if (statusFilter) {
+                    if (statusFilter === 'pass') {
+                        show = show && statusCell.includes('PASS');
+                    } else if (statusFilter === 'fail') {
+                        show = show && statusCell.includes('FAIL');
+                    }
+                }
+                
+                row.style.display = show ? '' : 'none';
+            });
+        }
+        
+        // Add event listeners for grade and status filters
+        document.getElementById('filterGrade').addEventListener('change', filterBySemester);
+        document.getElementById('filterStatus').addEventListener('change', filterBySemester);
+        
+        // Load predictions on page load
+        document.addEventListener('DOMContentLoaded', loadPredictions);
+    </script>
+</body>
+</html>

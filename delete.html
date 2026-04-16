@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Student - Student Performance Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="student-icon">
+                    <circle cx="50" cy="30" r="20" fill="#fff"/>
+                    <path d="M20 90 Q50 60 80 90" fill="#fff"/>
+                    <rect x="30" y="55" width="40" height="8" rx="2" fill="#fff"/>
+                    <rect x="35" y="68" width="30" height="6" rx="2" fill="#fff"/>
+                </svg>
+            </div>
+            <h3>SPPS</h3>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="student_add.html">➕ Add Student</a></li>
+            <li><a href="data_collection.html">📝 Data Collection</a></li>
+            <li><a href="result.html">🎯 Prediction Results</a></li>
+            <li class="active"><a href="delete.html">🗑️ Delete</a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Delete Student</h1>
+                <p>Remove student records and prediction data from the system</p>
+            </div>
+        </header>
+
+        <!-- Delete Form -->
+        <section class="form-section">
+            <form id="deleteForm" class="student-form">
+                <!-- Select Student to Delete -->
+                <div class="form-section-title">
+                    <h3>👤 Select Student to Delete</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="delete_student_id">Student ID</label>
+                        <select id="delete_student_id" name="delete_student_id" required>
+                            <option value="">Loading students...</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Delete Options -->
+                <div class="form-section-title">
+                    <h3>⚠️ Delete Options</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="delete_student" name="delete_student" checked disabled>
+                            <span class="checkmark"></span>
+                            Student Profile
+                        </label>
+                        <span class="input-hint">Basic student information</span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="delete_prediction" name="delete_prediction" checked>
+                            <span class="checkmark"></span>
+                            Prediction Data
+                        </label>
+                        <span class="input-hint">All prediction records for this student</span>
+                    </div>
+                </div>
+                
+                <!-- Delete Type Selection -->
+                <div class="form-section-title">
+                    <h3>📋 Delete Type</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="checkbox-container">
+                            <input type="radio" id="delete_specific" name="delete_type" value="specific" checked>
+                            <span class="checkmark"></span>
+                            Delete Specific Data
+                        </label>
+                        <span class="input-hint">Delete only selected student and their predictions</span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="checkbox-container">
+                            <input type="radio" id="delete_all" name="delete_type" value="all">
+                            <span class="checkmark"></span>
+                            Delete All Data
+                        </label>
+                        <span class="input-hint">Delete all students and predictions from the system</span>
+                    </div>
+                </div>
+                
+
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-danger" id="deleteBtn" disabled>Delete Student</button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Delete History -->
+        <section class="recent-activity">
+            <h2>Recent Deletions</h2>
+            <div class="activity-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Deleted On</th>
+                            <th>Deleted By</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deleteHistory">
+                        <tr>
+                            <td>CS006</td>
+                            <td>Robert Taylor</td>
+                            <td>2024-03-10</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>CS007</td>
+                            <td>Lisa Anderson</td>
+                            <td>2024-03-08</td>
+                            <td>Admin</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Verify admin access
+        if (!checkAdminAuth()) {
+            // checkAdminAuth will redirect if not admin
+        }
+        
+        // Load students into dropdown
+        async function loadStudentsDropdown() {
+            const studentSelect = document.getElementById('delete_student_id');
+            if (!studentSelect) return;
+            
+            try {
+                const response = await fetch('/api/students');
+                const data = await response.json();
+                
+                if (data.success && data.students && data.students.length > 0) {
+                    studentSelect.innerHTML = '<option value="">Select a student</option>';
+                    
+                    data.students.forEach(student => {
+                        const option = document.createElement('option');
+                        option.value = student.student_id;
+                        option.textContent = `${student.student_id} - ${student.first_name} ${student.last_name}`;
+                        studentSelect.appendChild(option);
+                    });
+                } else {
+                    studentSelect.innerHTML = '<option value="">No students found. Please add students first.</option>';
+                }
+            } catch (error) {
+                console.error('Error loading students:', error);
+                studentSelect.innerHTML = '<option value="">Error loading students. Please ensure server is running.</option>';
+            }
+        }
+        
+        // Load students when page loads
+        document.addEventListener('DOMContentLoaded', loadStudentsDropdown);
+        
+        // Enable delete button when student is selected
+        document.addEventListener('DOMContentLoaded', function() {
+            const studentSelect = document.getElementById('delete_student_id');
+            const deleteBtn = document.getElementById('deleteBtn');
+            const deleteSpecific = document.getElementById('delete_specific');
+            const deleteAll = document.getElementById('delete_all');
+            
+            // Update button state based on selection
+            function updateButtonState() {
+                if (deleteAll && deleteAll.checked) {
+                    // Enable button for delete all
+                    deleteBtn.disabled = false;
+                } else if (studentSelect && studentSelect.value) {
+                    // Enable button when student is selected
+                    deleteBtn.disabled = false;
+                } else {
+                    deleteBtn.disabled = true;
+                }
+            }
+            
+            // Add event listeners
+            if (studentSelect) {
+                studentSelect.addEventListener('change', updateButtonState);
+            }
+            if (deleteSpecific) {
+                deleteSpecific.addEventListener('change', updateButtonState);
+            }
+            if (deleteAll) {
+                deleteAll.addEventListener('change', updateButtonState);
+            }
+            
+            // Reset button state on form reset
+            const deleteForm = document.getElementById('deleteForm');
+            if (deleteForm) {
+                deleteForm.addEventListener('reset', function() {
+                    setTimeout(function() {
+                        deleteBtn.disabled = true;
+                        // Reset to default delete type
+                        if (deleteSpecific) deleteSpecific.checked = true;
+                    }, 0);
+                });
+            }
+        });
+        
+        // Delete Form Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteForm = document.getElementById('deleteForm');
+            if (deleteForm) {
+                deleteForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const studentId = document.getElementById('delete_student_id').value;
+                    const deleteAll = document.getElementById('delete_all');
+                    const isDeleteAll = deleteAll && deleteAll.checked;
+                    
+                    // Validate based on delete type
+                    if (isDeleteAll) {
+                        if (confirm('Are you sure you want to DELETE ALL STUDENTS AND PREDICTIONS? This action cannot be undone!')) {
+                            try {
+                                // Delete all students (this will cascade delete predictions)
+                                const response = await fetch('/api/students', {
+                                    method: 'DELETE'
+                                });
+                                
+                                const data = await response.json();
+                                
+                                if (data.success) {
+                                    showAlert('All students and predictions have been deleted successfully!', 'success');
+                                    
+                                    // Add to delete history
+                                    const deleteHistory = document.getElementById('deleteHistory');
+                                    const newRow = document.createElement('tr');
+                                    newRow.innerHTML = `
+                                        <td>ALL</td>
+                                        <td>All Students</td>
+                                        <td>${new Date().toISOString().split('T')[0]}</td>
+                                        <td>Admin</td>
+                                    `;
+                                    deleteHistory.insertBefore(newRow, deleteHistory.firstChild);
+                                    
+                                    // Reload students dropdown
+                                    loadStudentsDropdown();
+                                    
+                                    // Reset form
+                                    deleteForm.reset();
+                                } else {
+                                    showAlert(data.message || 'Error deleting all students!', 'error');
+                                }
+                            } catch (error) {
+                                console.error('Error deleting all students:', error);
+                                showAlert('Error deleting all students. Please ensure server is running.', 'error');
+                            }
+                        }
+                    } else {
+                        // Delete specific student
+                        if (!studentId) {
+                            showAlert('Please select a student to delete', 'error');
+                            return;
+                        }
+                        
+                        if (confirm('Are you sure you want to delete student ' + studentId + '? This action cannot be undone.')) {
+                            try {
+                                const response = await fetch(`/api/students/${encodeURIComponent(studentId)}`, {
+                                    method: 'DELETE'
+                                });
+                                
+                                const data = await response.json();
+                                
+                                if (data.success) {
+                                    showAlert('Student ' + studentId + ' has been deleted successfully!', 'success');
+                                    
+                                    // Add to delete history
+                                    const deleteHistory = document.getElementById('deleteHistory');
+                                    const newRow = document.createElement('tr');
+                                    newRow.innerHTML = `
+                                        <td>${studentId}</td>
+                                        <td>Deleted Student</td>
+                                        <td>${new Date().toISOString().split('T')[0]}</td>
+                                        <td>Admin</td>
+                                    `;
+                                    deleteHistory.insertBefore(newRow, deleteHistory.firstChild);
+                                    
+                                    // Reload students dropdown
+                                    loadStudentsDropdown();
+                                    
+                                    // Reset form
+                                    deleteForm.reset();
+                                } else {
+                                    showAlert(data.message || 'Error deleting student!', 'error');
+                                }
+                            } catch (error) {
+                                console.error('Error deleting student:', error);
+                                showAlert('Error deleting student. Please ensure server is running.', 'error');
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
