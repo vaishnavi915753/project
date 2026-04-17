@@ -121,11 +121,7 @@
                 <button type="submit" class="btn-primary">Sign In</button>
             </form>
             
-            <div class="form-footer">
-                <div class="demo-credentials">
-                    <p><strong>Demo:</strong> student@edu.com / student123</p>
-                </div>
-                
+            
 
                 
                 <p>Don't have an account? <a href="register.html" class="register-link">Create Account</a></p>
@@ -205,8 +201,20 @@
     
     <script src="script.js"></script>
     <script>
-        // User Login Form Handler
+        // Check if user is already logged in and redirect to appropriate dashboard
         document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userRole = localStorage.getItem('userRole');
+            if (isLoggedIn) {
+                if (userRole === 'admin') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    window.location.href = 'user-dashboard.html';
+                }
+                return;
+            }
+            
+            // User Login Form Handler
             // Remove specific registered account (vas@gmail.com) if it exists
             try {
                 const registeredUser = localStorage.getItem('registeredUser');

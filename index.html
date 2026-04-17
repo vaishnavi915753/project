@@ -522,8 +522,8 @@
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">📊</div>
-                <h3>AI-Powered Predictions</h3>
-                <p>Advanced machine learning algorithms analyze student data to predict academic performance with high accuracy.</p>
+                <h3>Predictions</h3>
+                <p> student data to predict academic performance with high accuracy.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📈</div>
@@ -640,6 +640,17 @@
         
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in and redirect
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userRole = localStorage.getItem('userRole');
+            if (isLoggedIn) {
+                if (userRole === 'admin') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    window.location.href = 'user-dashboard.html';
+                }
+                return;
+            }
             loadStats();
             updateNavBasedOnAuth();
         });
